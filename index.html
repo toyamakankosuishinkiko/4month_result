@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>富山県観光ウェブアンケート月次レポート｜令和8年4月</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    /* 基調色：濃青 × 青緑 */
+    --ink: #0d1b2a;             /* 墨に近い濃紺 */
+    --ink-soft: #2c3e50;
+    --sub: #6c7a89;
+    --paper: #f6f9fa;           /* やや青みのある紙 */
+    --paper-card: #ffffff;
+    --rule: #c9d6db;
+    --rule-soft: #e1eaee;
+
+    /* メインカラー */
+    --primary: #1d4e6f;         /* 濃青（メイン） */
+    --primary-deep: #0e3550;    /* さらに深い紺 */
+    --primary-soft: #3a7194;    /* 中間青 */
+    --teal: #2d7a7a;            /* 青緑（メイン） */
+    --teal-deep: #1a5454;       /* 深い青緑 */
+    --teal-soft: #5fa8a8;       /* 淡い青緑 */
+    --teal-mist: #b8d8d8;       /* ミスト */
+
+    /* アクセント */
+    --gold: #b08840;
+    --warn: #c0563c;
+    --positive: #2d7a7a;
+
+    /* 中間色 */
+    --paper-accent: #e8f1f3;
+    --paper-tint: #d8e6eb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.85;
+    font-feature-settings: "palt";
+    font-size: 15px;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(29,78,111,0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(45,122,122,0.05) 0%, transparent 40%);
+  }
+
+  /* ===== ヘッダー ===== */
+  .report-header {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--primary-deep) 60%, var(--teal-deep) 100%);
+    color: var(--paper);
+    padding: 70px 60px 60px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid var(--teal);
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 360px;
+    height: 100%;
+    background:
+      linear-gradient(135deg, transparent 40%, rgba(95,168,168,0.18) 50%, transparent 60%),
+      linear-gradient(45deg, transparent 40%, rgba(176,136,64,0.10) 50%, transparent 60%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--teal-mist);
+    margin-bottom: 14px;
+    border-left: 2px solid var(--teal-soft);
+    padding-left: 12px;
+  }
+  .header-title {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: 44px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+  .header-title .accent { color: var(--teal-mist); }
+  .header-subtitle {
+    font-size: 16px;
+    color: rgba(246,249,250,0.75);
+    margin-bottom: 30px;
+    letter-spacing: 0.08em;
+  }
+  .header-meta {
+    display: flex;
+    gap: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(246,249,250,0.15);
+    font-size: 13px;
+    color: rgba(246,249,250,0.7);
+    letter-spacing: 0.1em;
+    flex-wrap: wrap;
+  }
+  .header-meta strong { color: var(--paper); font-weight: 500; margin-right: 8px; }
+
+  /* ===== コンテナ ===== */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 60px;
+  }
+
+  /* ===== セクション共通 ===== */
+  section { margin-bottom: 80px; }
+
+  .section-label {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  .section-lede {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+    max-width: 900px;
+    line-height: 1.9;
+  }
+
+  h3.sub-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 40px 0 18px;
+    padding-left: 14px;
+    border-left: 4px solid var(--teal);
+    line-height: 1.4;
+  }
+
+  p { margin-bottom: 16px; color: var(--ink-soft); }
+  p.lead { font-size: 16px; color: var(--ink); line-height: 1.95; }
+
+  /* ===== KPIカード ===== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 50px;
+  }
+  .kpi-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    padding: 24px 22px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 40px; height: 3px;
+    background: var(--teal);
+  }
+  .kpi-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--sub);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .kpi-value {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--primary-deep);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .kpi-value .unit { font-size: 16px; color: var(--sub); font-weight: 500; margin-left: 4px; }
+  .kpi-note { font-size: 12px; color: var(--sub); line-height: 1.6; }
+
+  /* ===== サマリーボックス ===== */
+  .summary-box {
+    background: linear-gradient(135deg, var(--paper-card) 0%, var(--paper-accent) 100%);
+    border: 1px solid var(--rule);
+    padding: 36px 40px;
+    margin: 40px 0;
+    position: relative;
+  }
+  .summary-box::before {
+    content: '要旨';
+    position: absolute;
+    top: -12px; left: 30px;
+    background: var(--teal);
+    color: var(--paper);
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    padding: 4px 16px;
+  }
+  .summary-box ol {
+    list-style: none;
+    counter-reset: summary;
+    margin-top: 8px;
+  }
+  .summary-box li {
+    counter-increment: summary;
+    padding: 14px 0 14px 50px;
+    position: relative;
+    border-bottom: 1px dashed var(--rule);
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+  .summary-box li:last-child { border-bottom: none; }
+  .summary-box li::before {
+    content: counter(summary, decimal-leading-zero);
+    position: absolute;
+    left: 0; top: 14px;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    color: var(--teal);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .summary-box strong {
+    color: var(--ink);
+    font-weight: 700;
+    background: linear-gradient(transparent 70%, rgba(95,168,168,0.35) 70%);
+    padding: 0 2px;
+  }
+
+  /* ===== チャートコンテナ ===== */
+  .chart-block {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    padding: 30px 32px 28px;
+    margin: 24px 0;
+  }
+  .chart-block h5 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .chart-block .chart-note { font-size: 11px; color: var(--sub); margin-bottom: 16px; padding-top: 4px; }
+  .chart-wrap { position: relative; height: 320px; }
+  .chart-wrap.tall { height: 400px; }
+  .chart-wrap.short { height: 240px; }
+
+  /* ===== 2カラム ===== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin: 24px 0;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 24px 0;
+  }
+
+  /* ===== クロス分析カード ===== */
+  .attr-grid-gender { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .attr-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    padding: 24px 26px;
+    position: relative;
+  }
+  .attr-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .attr-card-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .attr-card-n { font-size: 11px; color: var(--sub); letter-spacing: 0.1em; }
+  .attr-card.female .attr-card-title { color: var(--teal-deep); }
+  .attr-card.male .attr-card-title { color: var(--primary-deep); }
+
+  .theme-list { list-style: none; margin: 0; }
+  .theme-list li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--rule-soft);
+    font-size: 13px;
+  }
+  .theme-list li:last-child { border-bottom: none; }
+  .theme-list .theme-name { color: var(--ink); }
+  .theme-list .theme-count { color: var(--sub); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .theme-list .theme-bar {
+    width: 90px;
+    height: 6px;
+    background: var(--rule-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .theme-list .theme-bar-fill {
+    position: absolute; left: 0; top: 0;
+    height: 100%;
+    background: var(--primary);
+  }
+  .attr-card.female .theme-bar-fill { background: var(--teal); }
+  .attr-card.male .theme-bar-fill { background: var(--primary); }
+
+  /* ===== 引用ボックス ===== */
+  .quotes {
+    margin: 18px 0 6px;
+    padding: 18px 22px;
+    background: var(--paper-accent);
+    border-left: 3px solid var(--primary);
+  }
+  .quotes.female { border-left-color: var(--teal); background: linear-gradient(90deg, rgba(95,168,168,0.10), transparent 80%); }
+  .quotes.male { border-left-color: var(--primary); background: linear-gradient(90deg, rgba(58,113,148,0.10), transparent 80%); }
+  .quotes-title {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .quotes.female .quotes-title { color: var(--teal-deep); }
+  .quotes.male .quotes-title { color: var(--primary-deep); }
+  .quotes ul { list-style: none; }
+  .quotes li {
+    padding: 6px 0 6px 18px;
+    position: relative;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.75;
+    font-family: 'Noto Serif JP', serif;
+  }
+  .quotes li::before {
+    content: '「';
+    position: absolute;
+    left: 0; top: 4px;
+    color: var(--primary);
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+  }
+  .quotes li::after { content: '」'; color: var(--primary); font-family: 'Shippori Mincho', serif; font-weight: 700; }
+  .quotes.female li::before, .quotes.female li::after { color: var(--teal-deep); }
+  .quotes.male li::before, .quotes.male li::after { color: var(--primary-deep); }
+
+  /* ===== 年代・同行者カード ===== */
+  .age-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 1.3fr;
+    gap: 24px;
+    padding: 26px 28px;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    margin-bottom: 18px;
+    align-items: start;
+  }
+  .age-row-label {
+    border-right: 1px solid var(--rule-soft);
+    padding-right: 20px;
+  }
+  .age-row-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+  .age-row-n {
+    font-size: 11px;
+    color: var(--sub);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .age-row-bar { background: var(--rule-soft); height: 4px; position: relative; }
+  .age-row-bar-fill { position: absolute; height: 100%; background: var(--primary); top: 0; left: 0; }
+
+  /* ===== アクション提案 ===== */
+  .action-section {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--primary-deep) 100%);
+    color: var(--paper);
+    margin: 60px -60px 0;
+    padding: 80px 60px 90px;
+    position: relative;
+  }
+  .action-section .container { padding: 0; max-width: 1060px; }
+  .action-section .section-label { color: var(--teal-mist); }
+  .action-section .section-title { color: var(--paper); }
+  .action-section .section-lede { color: rgba(246,249,250,0.7); border-bottom-color: rgba(246,249,250,0.15); }
+
+  .action-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+  }
+  .action-card {
+    background: rgba(246,249,250,0.04);
+    border: 1px solid rgba(246,249,250,0.15);
+    padding: 28px 28px 24px;
+    position: relative;
+  }
+  .action-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    color: var(--teal-soft);
+    letter-spacing: 0.3em;
+    margin-bottom: 10px;
+  }
+  .action-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .action-body { font-size: 13.5px; color: rgba(246,249,250,0.8); line-height: 1.85; }
+  .action-body strong { color: var(--teal-mist); font-weight: 500; }
+  .action-target {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(246,249,250,0.2);
+    font-size: 11px;
+    color: rgba(246,249,250,0.55);
+    letter-spacing: 0.15em;
+  }
+  .action-target strong { color: var(--teal-soft); font-weight: 500; margin-right: 6px; }
+
+  /* ===== フッター ===== */
+  .report-footer {
+    text-align: center;
+    padding: 50px 30px 60px;
+    font-size: 12px;
+    color: var(--sub);
+    letter-spacing: 0.15em;
+    background: var(--paper);
+  }
+  .report-footer .footer-mark {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 16px;
+    color: var(--teal);
+    margin-bottom: 12px;
+    letter-spacing: 0.3em;
+  }
+
+  /* ===== ナビ目次 ===== */
+  .toc {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    padding: 28px 36px;
+    margin-bottom: 50px;
+  }
+  .toc-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--teal);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 30px;
+  }
+  .toc li {
+    counter-increment: toc;
+    position: relative;
+    padding: 4px 0 4px 40px;
+  }
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    position: absolute;
+    left: 0; top: 4px;
+    font-family: 'Shippori Mincho', serif;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  .toc a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .toc a:hover { color: var(--teal); border-bottom-color: var(--teal); }
+
+  /* ===== ハイライトカード ===== */
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 26px 0;
+  }
+  .highlight-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    padding: 26px 24px;
+    position: relative;
+  }
+  .highlight-rank {
+    position: absolute;
+    top: 18px; right: 22px;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 36px;
+    color: var(--teal-mist);
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.7;
+  }
+  .highlight-rank.gold { color: var(--gold); opacity: 0.7; }
+  .highlight-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    margin-right: 50px;
+    line-height: 1.3;
+  }
+  .highlight-count {
+    font-size: 12px;
+    color: var(--sub);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .highlight-count .num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 18px;
+    color: var(--teal-deep);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .highlight-body {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  /* ===== 章扉 ===== */
+  .chapter-divider {
+    text-align: center;
+    margin: 80px 0 50px;
+    position: relative;
+  }
+  .chapter-divider::before, .chapter-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%; width: calc(50% - 80px); height: 1px;
+    background: var(--rule);
+  }
+  .chapter-divider::before { left: 0; }
+  .chapter-divider::after { right: 0; }
+  .chapter-divider span {
+    font-family: 'Shippori Mincho', serif;
+    color: var(--teal);
+    letter-spacing: 0.4em;
+    font-size: 12px;
+  }
+
+  @media (max-width: 880px) {
+    .container { padding: 40px 22px; }
+    .report-header { padding: 50px 24px 40px; }
+    .header-title { font-size: 30px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .attr-grid-gender, .two-col { grid-template-columns: 1fr; }
+    .three-col, .highlight-grid, .action-cards { grid-template-columns: 1fr; }
+    .age-row { grid-template-columns: 1fr; }
+    .age-row-label { border-right: none; border-bottom: 1px solid var(--rule-soft); padding-bottom: 12px; padding-right: 0; }
+    .toc ol { grid-template-columns: 1fr; }
+    .action-section { margin: 40px -22px 0; padding: 50px 24px; }
+    .header-meta { flex-direction: column; gap: 10px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .chart-block, .attr-card, .kpi-card { break-inside: avoid; }
+    section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<header class="report-header">
+  <div class="header-tag">TOYAMA TOURISM WEB SURVEY ｜ MONTHLY REPORT</div>
+  <h1 class="header-title">春爛漫、富山が魅せる<br><span class="accent">「絶景・美味・体験」</span>の月。</h1>
+  <p class="header-subtitle">富山県観光ウェブアンケート ／ 令和8年4月分 月次レポート</p>
+  <div class="header-meta">
+    <span><strong>集計期間</strong>令和8年4月</span>
+    <span><strong>有効回答数</strong>n＝1,639件</span>
+    <span><strong>調査主体</strong>公益社団法人とやま観光推進機構</span>
+    <span><strong>発行</strong>令和8年5月</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== 目次 ===== -->
+  <nav class="toc">
+    <div class="toc-title">目　次</div>
+    <ol>
+      <li><a href="#chap1">4月の概況と要旨</a></li>
+      <li><a href="#chap2">回答者プロフィール</a></li>
+      <li><a href="#chap3">4月を彩る「春の風物詩」</a></li>
+      <li><a href="#chap4">性別で見る感動と課題</a></li>
+      <li><a href="#chap5">年代で見る感動と課題</a></li>
+      <li><a href="#chap6">同行者で見る感動と課題</a></li>
+      <li><a href="#chap7">アクション提案</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===== 第1章 概況 ===== -->
+  <section id="chap1">
+    <div class="section-label">CHAPTER 01</div>
+    <h2 class="section-title">4月の概況と要旨</h2>
+    <p class="section-lede">令和8年4月、富山県観光ウェブアンケートには全国から1,639件の回答が寄せられた。回答者の約8割が県外からの来訪者で、関東・中部・近畿の三大都市圏が広域集客を支える月となった。本章では、自由記述欄に表れた4月特有のトピックを5つに整理する。</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">有効回答数</div>
+        <div class="kpi-value">1,639<span class="unit">件</span></div>
+        <div class="kpi-note">前月比較は集計対象外</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">県外来訪者比率</div>
+        <div class="kpi-value">84.1<span class="unit">%</span></div>
+        <div class="kpi-note">県外1,379件／県内260件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">最多自由記述テーマ（食）</div>
+        <div class="kpi-value">寿司・刺身</div>
+        <div class="kpi-note">342件／ホタルイカ310件と双璧</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">最多自由記述テーマ（観光）</div>
+        <div class="kpi-value">砺波チューリップ</div>
+        <div class="kpi-note">131件／春の四重奏119件が続く</div>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <ol>
+        <li><strong>春の味覚「ホタルイカ」が圧倒的主役。</strong>「最も幸せに感じた食べ物」では寿司・刺身（342件）に続きホタルイカ単体で310件、白えびを含む春の海の幸が回答の半数近くを占めた。</li>
+        <li><strong>春の3大絶景が観光体験を牽引。</strong>砺波チューリップフェア（131件）、あさひ舟川「春の四重奏」（119件）、雪の大谷・立山黒部（86件）に、雨晴海岸（97件）と桜（77件）が加わり、4月の鉄板コースが浮かび上がった。</li>
+        <li><strong>困りごとの最大課題は「二次交通」。</strong>有効回答678件中、公共交通の本数・接続（92件）、駐車場（64件）、マイカー以外での移動困難（46件）など交通系の指摘が約3割を占め、観光地の魅力に対する物理的アクセスのギャップが顕在化した。</li>
+        <li><strong>県外84%、夫婦旅44%、50〜60代が61%。</strong>関東・中部・近畿からの広域集客が成立。50〜60代の夫婦による1〜2泊旅行が4月の中核層である。</li>
+        <li><strong>情報発信と体験コンテンツへの要望。</strong>自由記述では「ホタルイカが食べられる店をもっと発信してほしい」「お得情報を知りたい」「体験できる場所を増やしてほしい」など、富山の魅力を享受しやすくする仕組みへの期待が多数寄せられた。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 第2章 プロフィール ===== -->
+  <section id="chap2">
+    <div class="section-label">CHAPTER 02</div>
+    <h2 class="section-title">回答者プロフィール</h2>
+    <p class="section-lede">4月の回答者は、関東・中部・近畿の三大都市圏から幅広く来訪している点が特徴的である。富山県内回答者は260件、北陸（石川・福井・新潟）からは223件と、近隣からのリピーター層も厚い。属性分布を把握することで、後続の感動・課題分析の解像度が高まる。</p>
+
+    <div class="two-col">
+      <div class="chart-block">
+        <h5>居住地（地域ブロック別）</h5>
+        <div class="chart-note">県外1,379件（84.1%）／うち富山県内260件・北陸223件と、近隣比率も高い</div>
+        <div class="chart-wrap"><canvas id="chartRegion"></canvas></div>
+      </div>
+      <div class="chart-block">
+        <h5>性別</h5>
+        <div class="chart-note">女性比率が59.4%と男性を大きく上回る</div>
+        <div class="chart-wrap"><canvas id="chartGender"></canvas></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-block">
+        <h5>年代分布</h5>
+        <div class="chart-note">50〜60代で全体の61.1% ／ 中核層は熟年層の旅行者</div>
+        <div class="chart-wrap"><canvas id="chartAge"></canvas></div>
+      </div>
+      <div class="chart-block">
+        <h5>同行者構成</h5>
+        <div class="chart-note">夫婦旅44.1%が最多 ／ ひとり旅15.0%、大人の家族14.1%</div>
+        <div class="chart-wrap"><canvas id="chartCompanion"></canvas></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-block">
+        <h5>県内宿泊数</h5>
+        <div class="chart-note">1泊が744件で最多。2泊以上の滞在型も38.2%を占める</div>
+        <div class="chart-wrap short"><canvas id="chartStay"></canvas></div>
+      </div>
+      <div class="chart-block">
+        <h5>宿泊先（市町村別・延べ件数）</h5>
+        <div class="chart-note">富山市が571件で突出、高岡・氷見・魚津・黒部・砺波が続く</div>
+        <div class="chart-wrap short"><canvas id="chartStayLoc"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第3章 春の風物詩 ===== -->
+  <section id="chap3">
+    <div class="section-label">CHAPTER 03</div>
+    <h2 class="section-title">4月を彩る「春の風物詩」</h2>
+    <p class="section-lede">自由記述欄に表れた「最も幸せに感じた食べ物」「最も幸せに感じた観光地・体験」を集計すると、4月の富山観光の中核を担う食材・スポットが明確に浮かび上がる。</p>
+
+    <h3 class="sub-title">春の味覚 ― 富山湾の恵みが回答の中核を占める</h3>
+    <div class="chart-block">
+      <h5>「最も幸せに感じた食べ物」テーマ別言及件数</h5>
+      <div class="chart-note">複数キーワードを含む回答は重複カウント／有効回答1,226件中</div>
+      <div class="chart-wrap tall"><canvas id="chartFood"></canvas></div>
+    </div>
+
+    <div class="highlight-grid">
+      <div class="highlight-card">
+        <div class="highlight-rank gold">壱</div>
+        <div class="highlight-title">寿司・刺身</div>
+        <div class="highlight-count"><span class="num">342</span>件の言及</div>
+        <div class="highlight-body">「リーズナブルで新鮮」「ホタルイカ握り」「ぶりトロ」など、ネタの旬と価格満足度の両面で言及が集中。</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-rank gold">弐</div>
+        <div class="highlight-title">ホタルイカ</div>
+        <div class="highlight-count"><span class="num">310</span>件の言及</div>
+        <div class="highlight-body">「お刺身」「しゃぶしゃぶ」「天ぷら」「沖漬け」など多様な調理法に感動の声。漁の見学体験への言及も。</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-rank gold">参</div>
+        <div class="highlight-title">白えび</div>
+        <div class="highlight-count"><span class="num">172</span>件の言及</div>
+        <div class="highlight-body">「白えびの唐揚げ」「白えび天丼」「お刺身」が3大調理法。富山ならではの上品な甘さに感動。</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">春の絶景 ― 「3大春の花」と立山連峰</h3>
+    <div class="chart-block">
+      <h5>「最も幸せに感じた観光地・体験」テーマ別言及件数</h5>
+      <div class="chart-note">複数キーワードを含む回答は重複カウント／有効回答1,195件中</div>
+      <div class="chart-wrap tall"><canvas id="chartSight"></canvas></div>
+    </div>
+
+    <div class="highlight-grid">
+      <div class="highlight-card">
+        <div class="highlight-rank">桜</div>
+        <div class="highlight-title">砺波チューリップフェア</div>
+        <div class="highlight-count"><span class="num">131</span>件の言及</div>
+        <div class="highlight-body">「色彩館がとても綺麗」「毎年アップグレードしている」など、リピーターの満足度が高い。</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-rank">花</div>
+        <div class="highlight-title">あさひ舟川「春の四重奏」</div>
+        <div class="highlight-count"><span class="num">119</span>件の言及</div>
+        <div class="highlight-body">桜・チューリップ・菜の花・残雪の立山連峰の共演に「奇跡の景色」と感動。遠方リピーターも。</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-rank">嶺</div>
+        <div class="highlight-title">立山黒部アルペンルート</div>
+        <div class="highlight-count"><span class="num">86</span>件の言及</div>
+        <div class="highlight-body">雪の大谷の壁面、室堂の白銀世界、弥陀ヶ原の眺望に対する感動が集中。4月の開通直後ならでは。</div>
+      </div>
+    </div>
+
+    <p class="lead" style="margin-top: 24px;">これら3大スポットに、雨晴海岸からの立山連峰の眺望（97件）、桜・花見（77件）、温泉（64件）が続き、4月の富山観光は「春の花」「雪山」「海と山の共演」「温泉」という4つの軸で構成されていることが分かる。</p>
+  </section>
+
+  <!-- ===== 第4章 性別 ===== -->
+  <div class="chapter-divider"><span>属 性 別 ・ 詳 細 分 析</span></div>
+
+  <section id="chap4">
+    <div class="section-label">CHAPTER 04</div>
+    <h2 class="section-title">性別で見る感動と課題</h2>
+    <p class="section-lede">女性（973件）と男性（653件）で、感動の対象と困りごとの傾向に明確な差が見られた。「花」「桜」「春の景色」への感動度は女性が際立つ一方、男性は「温泉」「眺望」志向が相対的に強い。</p>
+
+    <h3 class="sub-title">① ポジティブな感動 ― 観光・体験</h3>
+    <div class="attr-grid-gender">
+      <div class="attr-card female">
+        <div class="attr-card-header">
+          <div class="attr-card-title">女性</div>
+          <div class="attr-card-n">n = 973</div>
+        </div>
+        <ul class="theme-list" data-bars></ul>
+        <div class="quotes female">
+          <div class="quotes-title">感動の声</div>
+          <ul id="quote-gender-sight-female"></ul>
+        </div>
+      </div>
+      <div class="attr-card male">
+        <div class="attr-card-header">
+          <div class="attr-card-title">男性</div>
+          <div class="attr-card-n">n = 653</div>
+        </div>
+        <ul class="theme-list" data-bars></ul>
+        <div class="quotes male">
+          <div class="quotes-title">感動の声</div>
+          <ul id="quote-gender-sight-male"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">② ポジティブな感動 ― 食</h3>
+    <div class="attr-grid-gender">
+      <div class="attr-card female">
+        <div class="attr-card-header">
+          <div class="attr-card-title">女性</div>
+          <div class="attr-card-n">n = 973</div>
+        </div>
+        <ul class="theme-list" data-bars></ul>
+        <div class="quotes female">
+          <div class="quotes-title">感動の声</div>
+          <ul id="quote-gender-food-female"></ul>
+        </div>
+      </div>
+      <div class="attr-card male">
+        <div class="attr-card-header">
+          <div class="attr-card-title">男性</div>
+          <div class="attr-card-n">n = 653</div>
+        </div>
+        <ul class="theme-list" data-bars></ul>
+        <div class="quotes male">
+          <div class="quotes-title">感動の声</div>
+          <ul id="quote-gender-food-male"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">③ 課題・改善要望</h3>
+    <p>女性は「駐車場」「飲食店の確保・予約」など現地での具体的不便への言及が多い一方、男性は「公共交通」「混雑」など移動全般の課題への着眼が見られる。</p>
+    <div class="attr-grid-gender">
+      <div class="attr-card female">
+        <div class="attr-card-header">
+          <div class="attr-card-title">女性</div>
+          <div class="attr-card-n">n = 973</div>
+        </div>
+        <ul class="theme-list" data-bars></ul>
+        <div class="quotes female">
+          <div class="quotes-title">課題の声</div>
+          <ul id="quote-gender-trouble-female"></ul>
+        </div>
+      </div>
+      <div class="attr-card male">
+        <div class="attr-card-header">
+          <div class="attr-card-title">男性</div>
+          <div class="attr-card-n">n = 653</div>
+        </div>
+        <ul class="theme-list" data-bars></ul>
+        <div class="quotes male">
+          <div class="quotes-title">課題の声</div>
+          <ul id="quote-gender-trouble-male"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第5章 年代 ===== -->
+  <section id="chap5">
+    <div class="section-label">CHAPTER 05</div>
+    <h2 class="section-title">年代で見る感動と課題</h2>
+    <p class="section-lede">20代の「ホタルイカ体験」「アルペンルート」志向、30代の「春の四重奏」、60代の「リピーター型観光」など、年代ごとに楽しみ方の重心が大きく異なる。年代別の重点訴求先を以下に示す。</p>
+
+    <h3 class="sub-title">① ポジティブな感動 ― 観光・体験</h3>
+    <div id="age-sight-rows"></div>
+
+    <h3 class="sub-title">② ポジティブな感動 ― 食</h3>
+    <div id="age-food-rows"></div>
+
+    <h3 class="sub-title">③ 課題・改善要望</h3>
+    <div id="age-trouble-rows"></div>
+  </section>
+
+  <!-- ===== 第6章 同行者 ===== -->
+  <section id="chap6">
+    <div class="section-label">CHAPTER 06</div>
+    <h2 class="section-title">同行者で見る感動と課題</h2>
+    <p class="section-lede">夫婦旅（722件）、ひとり旅（246件）、大人の家族（231件）、子連れ家族（142件）など、同行者構成によって感動の対象も課題も明確に変わる。マーケット別の打ち手立案に直結する切り口である。</p>
+
+    <h3 class="sub-title">① ポジティブな感動 ― 観光・体験</h3>
+    <div id="comp-sight-rows"></div>
+
+    <h3 class="sub-title">② ポジティブな感動 ― 食</h3>
+    <div id="comp-food-rows"></div>
+
+    <h3 class="sub-title">③ 課題・改善要望</h3>
+    <div id="comp-trouble-rows"></div>
+  </section>
+
+</div>
+
+<!-- ===== 第7章 アクション提案 ===== -->
+<section id="chap7" class="action-section">
+  <div class="container">
+    <div class="section-label">CHAPTER 07</div>
+    <h2 class="section-title">アクション提案</h2>
+    <p class="section-lede">本月の自由記述分析から導かれる具体的なアクションを、緊急度・実現性の観点から6点提案する。属性別の感動と課題の差を踏まえた、ターゲット別・優先度別の構成とした。</p>
+
+    <div class="action-cards">
+
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 01</div>
+        <div class="action-title">「春の四重奏」「チューリップフェア」の<br>二次交通・駐車場対策の強化</div>
+        <div class="action-body">
+          4月の集客の核となる2大イベントで、駐車場満車・駐車料金への不満、シャトルバスの本数不足が繰り返し指摘された。<strong>事前予約制駐車場の拡充</strong>、<strong>会場間連絡シャトルバスの増便</strong>、<strong>来年度の駐車料金割引チケットの発行検討</strong>など、来訪体験の質を直接左右する施策を優先的に検討すべきである。
+        </div>
+        <div class="action-target"><strong>主要ターゲット</strong>40代以上の夫婦旅・大人家族（リピーター層）</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 02</div>
+        <div class="action-title">ホタルイカが食べられる店・<br>体験できる場所の情報集約発信</div>
+        <div class="action-body">
+          自由記述で最も多かった食関連の要望が「ホタルイカ提供店の情報がほしい」だった。「お刺身を食べられなかったのが唯一の後悔」「提供店が少ない」「スーパーで買える場所を知りたい」など、<strong>4月限定の旬の味覚への情報アクセスの悪さ</strong>が機会損失を生んでいる。<strong>提供店マップ・スーパー情報を含む特設ページ</strong>と、深夜のホタルイカ漁見学への送迎手段の整備が望まれる。
+        </div>
+        <div class="action-target"><strong>主要ターゲット</strong>食目的の30〜50代旅行者、ひとり旅</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 03</div>
+        <div class="action-title">二次交通インフラの<br>抜本的改善と分かりやすい情報提供</div>
+        <div class="action-body">
+          公共交通の本数・接続課題（92件）、マイカー以外での移動困難（46件）が示すのは、<strong>「観光地は素晴らしいのに、行きづらい」</strong>というギャップ。城端線・あいの風とやま鉄道の本数増、ICカード対応、観光地周遊バスの整備、雨晴海岸への電車本数増、滑川市内のレンタサイクル設置など、具体提案が多数寄せられている。エリア別の二次交通モデルプランの可視化と、関係事業者との連携が急務。
+        </div>
+        <div class="action-target"><strong>主要ターゲット</strong>20代・ひとり旅、関東・近畿からの遠方来訪者</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 04</div>
+        <div class="action-title">子連れファミリー層への<br>体験コンテンツ・情報の充実</div>
+        <div class="action-body">
+          子連れ未就学児（72件）の声からは、<strong>「魚津水族館」「中央植物園」</strong>といった特定施設への高評価がある一方、「子供と楽しめる施設があまりない」「授乳場所の確認に時間を要した」など、ファミリー向け情報基盤の弱さが浮かぶ。<strong>子連れ向け観光モデルコース</strong>、<strong>授乳室・おむつ替え施設マップ</strong>、<strong>雨の日プラン</strong>の充実が有効。
+        </div>
+        <div class="action-target"><strong>主要ターゲット</strong>30〜40代子連れ家族（特に未就学児連れ）</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 05</div>
+        <div class="action-title">ひとり旅・20代向けの<br>体験・情報発信の強化</div>
+        <div class="action-body">
+          ひとり旅246件、20代79件と存在感は小さくないが、属性別に見ると<strong>「能作の工場見学」「なめりかわ建築フェス」「ホタルイカ身投げ体験」</strong>など、コアな体験への満足度が極めて高い。一方で「観光地の名称を知らないから検索できない」「外国人向け案内が少ない」など、情報アクセスの障壁も顕在化。<strong>体験コンテンツの一覧化</strong>、<strong>多言語対応の強化</strong>、<strong>SNS連動の情報発信</strong>が有効。
+        </div>
+        <div class="action-target"><strong>主要ターゲット</strong>20代・30代のひとり旅・カップル層、訪日外国人</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 06</div>
+        <div class="action-title">熟年層リピーターの満足度を<br>更に高める「深掘り」提案の構築</div>
+        <div class="action-body">
+          50〜60代が回答全体の61%を占め、その多くが「何度も来ている」「毎年来ている」というリピーター。<strong>「アルペンルートのWEB予約を個人でも」</strong>「<strong>富山県観光イラストマップの継続発行</strong>」など、すでに何度か来訪しているコア層からの具体的な改善提案が多数寄せられている。これら<strong>リピーター発の声を施策化することで、ファンの定着と口コミ波及</strong>が期待できる。
+        </div>
+        <div class="action-target"><strong>主要ターゲット</strong>50〜60代の夫婦・大人家族（リピーター）</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer class="report-footer">
+  <div class="footer-mark">― 富 山 ―</div>
+  <div>富山県観光ウェブアンケート 令和8年4月分 月次レポート</div>
+  <div style="margin-top: 8px; opacity: 0.7;">本レポートは令和8年4月のアンケート回答1,639件に基づき作成されました。<br>調査主体：公益社団法人とやま観光推進機構</div>
+</footer>
+
+<script>
+/* =========================================================
+   Chart.js グローバル設定
+   ========================================================= */
+Chart.defaults.font.family = "'Noto Sans JP', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#2c3e50';
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 14;
+
+/* カラーパレット（濃青 × 青緑） */
+const colors = {
+  ink: '#0d1b2a',
+  primary: '#1d4e6f',
+  primaryDeep: '#0e3550',
+  primarySoft: '#3a7194',
+  teal: '#2d7a7a',
+  tealDeep: '#1a5454',
+  tealSoft: '#5fa8a8',
+  tealMist: '#b8d8d8',
+  gold: '#b08840',
+  warn: '#c0563c',
+  rule: '#c9d6db'
+};
+
+/* 9色パレット（円グラフ・色分け用） */
+const palette = [
+  colors.primary, colors.teal, colors.primarySoft, colors.tealSoft,
+  colors.gold, colors.primaryDeep, colors.tealDeep, colors.tealMist,
+  '#8a9fa8'
+];
+
+/* =========================================================
+   チャート: 居住地（地域ブロック別） ※富山県内/北陸を細分化
+   ========================================================= */
+new Chart(document.getElementById('chartRegion'), {
+  type: 'doughnut',
+  data: {
+    labels: ['関東', '中部', '近畿', '富山県内', '北陸（石川・福井・新潟）', '北海道・東北', '中国', '九州・沖縄', '四国'],
+    datasets: [{
+      data: [405, 358, 283, 260, 223, 44, 35, 23, 8],
+      backgroundColor: palette,
+      borderColor: '#ffffff',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '55%',
+    plugins: {
+      legend: { position: 'right', labels: { font: { size: 11 } } },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => {
+            const total = ctx.dataset.data.reduce((a,b)=>a+b, 0);
+            const pct = (ctx.parsed / total * 100).toFixed(1);
+            return `${ctx.label}: ${ctx.parsed}件 (${pct}%)`;
+          }
+        }
+      }
+    }
+  }
+});
+
+/* =========================================================
+   チャート: 性別
+   ========================================================= */
+new Chart(document.getElementById('chartGender'), {
+  type: 'doughnut',
+  data: {
+    labels: ['女性', '男性', '無回答・その他'],
+    datasets: [{
+      data: [973, 653, 13],
+      backgroundColor: [colors.teal, colors.primary, colors.rule],
+      borderColor: '#ffffff',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '55%',
+    plugins: {
+      legend: { position: 'right', labels: { font: { size: 12 } } },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => {
+            const total = ctx.dataset.data.reduce((a,b)=>a+b, 0);
+            const pct = (ctx.parsed / total * 100).toFixed(1);
+            return `${ctx.label}: ${ctx.parsed}件 (${pct}%)`;
+          }
+        }
+      }
+    }
+  }
+});
+
+/* =========================================================
+   チャート: 年代分布（縦棒）
+   ========================================================= */
+new Chart(document.getElementById('chartAge'), {
+  type: 'bar',
+  data: {
+    labels: ['10代以下', '20代', '30代', '40代', '50代', '60代', '70代以上'],
+    datasets: [{
+      data: [9, 79, 157, 207, 452, 550, 185],
+      backgroundColor: colors.primary,
+      borderRadius: 0,
+      barPercentage: 0.7
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#e1eaee' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* =========================================================
+   チャート: 同行者構成（横棒）
+   ========================================================= */
+new Chart(document.getElementById('chartCompanion'), {
+  type: 'bar',
+  data: {
+    labels: ['夫婦', 'ひとり', '大人の家族', '友人・知人', '子連れ(未就学児)', '子連れ(小〜高生)', 'カップル', '団体・職場', 'その他'],
+    datasets: [{
+      data: [722, 246, 231, 166, 72, 70, 65, 37, 30],
+      backgroundColor: colors.teal,
+      borderRadius: 0,
+      barPercentage: 0.8
+    }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, grid: { color: '#e1eaee' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+/* =========================================================
+   チャート: 県内宿泊数
+   ========================================================= */
+new Chart(document.getElementById('chartStay'), {
+  type: 'bar',
+  data: {
+    labels: ['1泊', '2泊', '3泊', '4泊以上', '宿泊しない'],
+    datasets: [{
+      data: [744, 340, 87, 91, 59],
+      backgroundColor: colors.primarySoft,
+      borderRadius: 0,
+      barPercentage: 0.65
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#e1eaee' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+/* =========================================================
+   チャート: 宿泊先（市町村）
+   ========================================================= */
+new Chart(document.getElementById('chartStayLoc'), {
+  type: 'bar',
+  data: {
+    labels: ['富山市', '高岡市', '氷見市', '魚津市', '黒部市', '砺波市', '立山町', '滑川市', '射水市', '南砺市'],
+    datasets: [{
+      data: [571, 194, 155, 139, 129, 129, 85, 78, 59, 49],
+      backgroundColor: colors.tealSoft,
+      borderRadius: 0,
+      barPercentage: 0.7
+    }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, grid: { color: '#e1eaee' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+/* =========================================================
+   チャート: 食テーマ全体
+   ========================================================= */
+new Chart(document.getElementById('chartFood'), {
+  type: 'bar',
+  data: {
+    labels: ['寿司・刺身', 'ホタルイカ', '白えび', 'ブリ・寒ブリ', 'ます寿司', 'ベニズワイ・カニ', '富山ブラック・ラーメン', 'スイーツ・パン', '昆布関連', 'バイ貝・海産物', '日本酒', 'のどぐろ', '氷見うどん'],
+    datasets: [{
+      label: '言及件数',
+      data: [342, 310, 172, 45, 29, 25, 24, 21, 18, 18, 9, 8, 7],
+      backgroundColor: (ctx) => {
+        const v = ctx.parsed.x;
+        if (v >= 300) return colors.primaryDeep;
+        if (v >= 150) return colors.teal;
+        if (v >= 40) return colors.primarySoft;
+        return colors.tealSoft;
+      },
+      borderRadius: 0, barPercentage: 0.75
+    }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, grid: { color: '#e1eaee' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+/* =========================================================
+   チャート: 観光テーマ全体
+   ========================================================= */
+new Chart(document.getElementById('chartSight'), {
+  type: 'bar',
+  data: {
+    labels: ['チューリップフェア・砺波', '春の四重奏・あさひ舟川', '雨晴海岸', '立山連峰の眺望', '雪の大谷・立山黒部', 'ホタルイカ関連体験', '桜・花見', '温泉', '黒部峡谷・宇奈月', 'ガラス美術館', '氷見', '海王丸パーク', '富岩運河・スタバ', '瑞龍寺・高岡', '五箇山・合掌造り'],
+    datasets: [{
+      label: '言及件数',
+      data: [131, 119, 97, 90, 86, 78, 77, 64, 36, 29, 29, 24, 24, 20, 16],
+      backgroundColor: (ctx) => {
+        const v = ctx.parsed.x;
+        if (v >= 100) return colors.primaryDeep;
+        if (v >= 70) return colors.teal;
+        if (v >= 40) return colors.primarySoft;
+        return colors.tealSoft;
+      },
+      borderRadius: 0, barPercentage: 0.75
+    }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, grid: { color: '#e1eaee' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+/* =========================================================
+   性別 × テーマ（カード描画 + 引用差し込み）
+   ========================================================= */
+const genderData = {
+  sight: {
+    女性: [['チューリップフェア・砺波', 86, 8.8], ['春の四重奏・あさひ舟川', 77, 7.9], ['立山連峰の眺望', 64, 6.6], ['雨晴海岸', 57, 5.9], ['桜・花見', 57, 5.9], ['雪の大谷・立山黒部', 52, 5.3]],
+    男性: [['チューリップフェア・砺波', 45, 6.9], ['春の四重奏・あさひ舟川', 41, 6.3], ['雨晴海岸', 39, 6.0], ['雪の大谷・立山黒部', 34, 5.2], ['温泉', 32, 4.9], ['ホタルイカ関連体験', 31, 4.7]]
+  },
+  food: {
+    女性: [['寿司・刺身', 223, 22.9], ['ホタルイカ', 194, 19.9], ['白えび', 108, 11.1], ['ブリ・寒ブリ', 26, 2.7], ['ます寿司', 21, 2.2], ['富山ブラック・ラーメン', 16, 1.6]],
+    男性: [['寿司・刺身', 117, 17.9], ['ホタルイカ', 115, 17.6], ['白えび', 63, 9.6], ['ブリ・寒ブリ', 19, 2.9], ['ベニズワイ・カニ', 11, 1.7], ['バイ貝・海産物', 9, 1.4]]
+  },
+  trouble: {
+    女性: [['公共交通の本数・接続', 55, 5.7], ['駐車場', 45, 4.6], ['飲食店の確保・予約', 40, 4.1], ['マイカー以外での移動困難', 32, 3.3], ['気候・服装', 22, 2.3], ['観光案内・情報不足', 20, 2.1]],
+    男性: [['公共交通の本数・接続', 37, 5.7], ['駐車場', 19, 2.9], ['混雑・渋滞', 15, 2.3], ['マイカー以外での移動困難', 13, 2.0], ['宿泊施設', 13, 2.0], ['飲食店の確保・予約', 11, 1.7]]
+  }
+};
+
+const genderQuotes = {
+  sight: {
+    女性: ['雨晴海岸からの立山連峰が、めちゃくちゃ綺麗に見えた事。4回目の訪問で、やっと見れました', '春の四重奏、満開の桜にチューリップ。この景色を作ってくださった方に感謝です', '砺波チューリップフェア（5年ほど続けて来ているが、毎年アップグレードしている）', '富山城周辺の桜を昼夜とたのしみ、雰囲気の違いをたのしみました'],
+    男性: ['立山連峰を見られたこと。何度見ても、毎回感動し、幸せを感じます', '宇奈月温泉街。トロッコ電車や年一開催のモーツァルト祭りなど地元の方が主体で頑張っておられる行事が続いていることも嬉しい', '射水の山車のお祭り。とても雄大で良かった。10月にも来たい', '瑞龍寺の素晴らしいたたずまい、住職のガイド']
+  },
+  food: {
+    女性: ['ホタルイカの大きさと美味しさに驚き、感動しました。スーパーに寄って食べたお寿司、お刺身も絶品でした', 'ますの寿司です。富山ならではのおいしさを感じられ、旅先で食べる特別感もあり、とても印象に残りました', 'お昼のお寿司！新鮮で美味しいお寿司がリーズナブルにいただくことができました', '砺波の川なべの塩天丼。友達から教えてもらい行ってみると、すごく美味しくて幸せでした'],
+    男性: ['白エビの唐揚げ。いろんなところで食べましたが、味が違っても全て美味しかった', 'すし玉で食べたぶりトロのお寿司。糸庄のモツ煮込みうどんも感動しました', '旬のホタルイカをいろんな調理方法でいただくことができたこと', 'お寿司も地物のお魚、氷見イワシやボタンエビ、白エビ、ブリなど']
+  },
+  trouble: {
+    女性: ['雨晴海岸は駐車場が満車で残念でした', '昨年、土曜日に行ってどの施設も駐車場がいっぱいで大変だったので、今年は平日に行きましたが、やはり駐車場に余裕がなく', '南砺エリア良いんですが車がないと移動が不便。都会から遊びにくる人にはハードル高いと思う', 'ホタルイカが楽しめるお店などの紹介があれば嬉しいです'],
+    男性: ['観光スポットを回る公共交通や周遊バスがなく、不便', '城端線の本数が少ない', 'JRとあいの風での乗り継ぎでICカードが使えない', '路線バスの乗り換えや時刻表が見にくかった']
+  }
+};
+
+function buildThemeList(card, items) {
+  const max = Math.max(...items.map(i => i[2]));
+  const ul = card.querySelector('.theme-list');
+  ul.innerHTML = items.map(([name, cnt, pct]) => `
+    <li>
+      <span class="theme-name">${name}</span>
+      <span class="theme-bar"><span class="theme-bar-fill" style="width:${(pct/max*100).toFixed(0)}%"></span></span>
+      <span class="theme-count">${cnt}件 / ${pct}%</span>
+    </li>
+  `).join('');
+}
+
+function buildQuotes(id, quotes) {
+  const ul = document.getElementById(id);
+  if (!ul) return;
+  ul.innerHTML = quotes.slice(0, 3).map(q => `<li>${q}</li>`).join('');
+}
+
+document.querySelectorAll('#chap4 .attr-grid-gender').forEach((grid, idx) => {
+  const type = ['sight', 'food', 'trouble'][idx];
+  const fc = grid.querySelector('.attr-card.female');
+  const mc = grid.querySelector('.attr-card.male');
+  if (fc) buildThemeList(fc, genderData[type]['女性']);
+  if (mc) buildThemeList(mc, genderData[type]['男性']);
+});
+
+buildQuotes('quote-gender-sight-female', genderQuotes.sight.女性);
+buildQuotes('quote-gender-sight-male', genderQuotes.sight.男性);
+buildQuotes('quote-gender-food-female', genderQuotes.food.女性);
+buildQuotes('quote-gender-food-male', genderQuotes.food.男性);
+buildQuotes('quote-gender-trouble-female', genderQuotes.trouble.女性);
+buildQuotes('quote-gender-trouble-male', genderQuotes.trouble.男性);
+
+/* =========================================================
+   年代 × テーマ
+   ========================================================= */
+const ageData = {
+  sight: {
+    '20代': {n: 79, themes: [['ホタルイカ関連体験', 11, 13.9], ['雨晴海岸', 6, 7.6], ['立山連峰の眺望', 4, 5.1], ['春の四重奏・あさひ舟川', 3, 3.8], ['魚津水族館', 3, 3.8]]},
+    '30代': {n: 157, themes: [['春の四重奏・あさひ舟川', 14, 8.9], ['ホタルイカ関連体験', 10, 6.4], ['チューリップフェア・砺波', 9, 5.7], ['雨晴海岸', 8, 5.1], ['桜・花見', 6, 3.8]]},
+    '40代': {n: 207, themes: [['チューリップフェア・砺波', 14, 6.8], ['ホタルイカ関連体験', 11, 5.3], ['雪の大谷・立山黒部', 11, 5.3], ['桜・花見', 9, 4.3], ['温泉', 9, 4.3]]},
+    '50代': {n: 452, themes: [['チューリップフェア・砺波', 31, 6.9], ['立山連峰の眺望', 29, 6.4], ['桜・花見', 28, 6.2], ['雪の大谷・立山黒部', 28, 6.2], ['ホタルイカ関連体験', 26, 5.8]]},
+    '60代': {n: 550, themes: [['春の四重奏・あさひ舟川', 58, 10.5], ['チューリップフェア・砺波', 51, 9.3], ['雨晴海岸', 41, 7.5], ['立山連峰の眺望', 37, 6.7], ['雪の大谷・立山黒部', 32, 5.8]]},
+    '70代以上': {n: 185, themes: [['チューリップフェア・砺波', 25, 13.5], ['春の四重奏・あさひ舟川', 15, 8.1], ['雨晴海岸', 13, 7.0], ['温泉', 13, 7.0], ['雪の大谷・立山黒部', 8, 4.3]]}
+  },
+  food: {
+    '20代': {n: 79, themes: [['寿司・刺身', 15, 19.0], ['ホタルイカ', 15, 19.0], ['白えび', 6, 7.6], ['ます寿司', 2, 2.5]]},
+    '30代': {n: 157, themes: [['ホタルイカ', 35, 22.3], ['寿司・刺身', 27, 17.2], ['白えび', 13, 8.3], ['ブリ・寒ブリ', 7, 4.5], ['富山ブラック・ラーメン', 4, 2.5]]},
+    '40代': {n: 207, themes: [['寿司・刺身', 40, 19.3], ['ホタルイカ', 38, 18.4], ['ブリ・寒ブリ', 9, 4.3], ['白えび', 6, 2.9], ['ます寿司', 4, 1.9]]},
+    '50代': {n: 452, themes: [['ホタルイカ', 100, 22.1], ['寿司・刺身', 97, 21.5], ['白えび', 46, 10.2], ['ブリ・寒ブリ', 16, 3.5], ['ベニズワイ・カニ', 11, 2.4]]},
+    '60代': {n: 550, themes: [['寿司・刺身', 125, 22.7], ['ホタルイカ', 94, 17.1], ['白えび', 78, 14.2], ['ます寿司', 11, 2.0], ['ブリ・寒ブリ', 9, 1.6]]},
+    '70代以上': {n: 185, themes: [['寿司・刺身', 37, 20.0], ['ホタルイカ', 28, 15.1], ['白えび', 22, 11.9], ['ベニズワイ・カニ', 5, 2.7], ['ブリ・寒ブリ', 4, 2.2]]}
+  },
+  trouble: {
+    '20代': {n: 79, themes: [['公共交通の本数・接続', 7, 8.9], ['マイカー以外での移動困難', 3, 3.8], ['気候・服装', 3, 3.8], ['観光案内・情報不足', 3, 3.8]]},
+    '30代': {n: 157, themes: [['観光案内・情報不足', 6, 3.8], ['混雑・渋滞', 5, 3.2], ['マイカー以外での移動困難', 4, 2.5], ['公共交通の本数・接続', 4, 2.5]]},
+    '40代': {n: 207, themes: [['公共交通の本数・接続', 16, 7.7], ['飲食店の確保・予約', 8, 3.9], ['宿泊施設', 7, 3.4], ['マイカー以外での移動困難', 5, 2.4]]},
+    '50代': {n: 452, themes: [['駐車場', 29, 6.4], ['公共交通の本数・接続', 21, 4.6], ['飲食店の確保・予約', 20, 4.4], ['マイカー以外での移動困難', 17, 3.8], ['混雑・渋滞', 14, 3.1]]},
+    '60代': {n: 550, themes: [['公共交通の本数・接続', 33, 6.0], ['駐車場', 19, 3.5], ['気候・服装', 14, 2.5], ['マイカー以外での移動困難', 13, 2.4], ['混雑・渋滞', 12, 2.2]]},
+    '70代以上': {n: 185, themes: [['公共交通の本数・接続', 11, 5.9], ['駐車場', 7, 3.8], ['宿泊施設', 6, 3.2], ['マイカー以外での移動困難', 4, 2.2], ['トイレ・休憩施設', 4, 2.2]]}
+  }
+};
+
+const ageQuotes = {
+  sight: {
+    '20代': ['ホタルイカの身投げを掬いに行ってきました。とても楽しく貴重な体験でした', 'なめりかわ建築フェスに参加したのですが、街並みや地域の方の優しさ、立山連峰の壮大さに幸せを感じました', 'アルペンルート（特に堂山と弥陀ヶ原の山の上からの景色）'],
+    '30代': ['富山城周辺の桜を昼夜とたのしみ、雰囲気の違いをたのしみました', '今回は氷見の番屋街で買い物を楽しめたことが一番だったかもしれません', '東福寺野自然公園に宿泊し、子供たちがとても楽しく過ごせたのが幸せに感じた'],
+    '40代': ['あさひ舟川「春の四重奏」氷見道の駅から見える立山連峰', '魚津水族館は小さい子供も楽しめ、大人も楽しめてすごく楽しかったです', '何気ない広い空、高い建物がなく、見渡す限りの広い空間に癒される'],
+    '50代': ['宇奈月温泉街。トロッコ電車や年一開催するモーツァルト祭りなど地元の方が主体で頑張っておられる行事が続いていることも嬉しい', '氷見方面で海を感じながら過ごした時間です。景色がとてもきれいで、日常を離れてゆったりした気持ちになれました', '曇っていたので立山連峰が見れないと思っていたけどしっかり見れた事'],
+    '60代': ['砺波チューリップフェア。5年ほど続けて来ているが、毎年アップグレードしている', '雪の大谷、室堂の雪の世界がとても綺麗で感動しました', 'アルプスに冬山の景色が素晴らしい。四重奏も行きたかったのですが日程的に難しかった'],
+    '70代以上': ['春の四重奏、入善チューリップ、また、その背景となる美しく感動的な北アルプス', '瑞龍寺の素晴らしいたたずまい、住職のガイド', '立山連峰の見える海、雨晴。海王丸パーク']
+  },
+  food: {
+    '20代': ['ホタルイカの身投げを掬って食べました', 'たけのこ、海のもの、こごみ、わらび、自分で山から採った', '竹勘の特撰ます寿司がとっても美味しかったです'],
+    '30代': ['ますの寿司です。富山ならではのおいしさを感じられ、旅先で食べる特別感もあり、とても印象に残りました', '白エビの唐揚げ。いろんなところで食べましたが、味が違っても全て美味しかった', 'すし玉で食べたぶりトロのお寿司。糸庄のモツ煮込みうどんも感動しました'],
+    '40代': ['新鮮で大変美味しいお魚、なかでもホタルイカは、とても美味しいもののひとつ', '旬のホタルイカをいろんな調理方法でいただくことができたこと', 'お昼のお寿司！新鮮で美味しいお寿司がリーズナブルにいただくことができました'],
+    '50代': ['寿司屋で食べた、ホタルイカのしゃぶしゃぶ、天ぷら', 'ホタルイカの大きさと美味しさに驚き、感動しました', 'お寿司も地物のお魚、氷見イワシやボタンエビ、白エビ、ブリなど他にも'],
+    '60代': ['砺波の川なべの塩天丼。友達から教えてもらい行ってみると、すごく美味しくて幸せでした', '夕食にいただいたホタルイカたかしのお料理に幸せを感じました', '海鮮丼、お寿司、新鮮でリーズナブル'],
+    '70代以上': ['滑川市に出来た道の駅のレストラン。美味しくて安い', '白えびとホタルイカ。富山ならではの味', '寒ブリと白えびの天ぷら']
+  },
+  trouble: {
+    '20代': ['滑川市内を散策するのにレンタサイクル・シェアサイクルが無く不便でした。また駅付近の飲食店の選択肢が少ないのも少し不便', '関西から富山に向かうにあたり、最終便の時間が早い', '寄りたい所が離れすぎていて車での移動は諦めた'],
+    '30代': ['観光地ごとの距離が遠く、レンタカーが必須なこと', '夜間の道が暗く街灯が少ないので、田んぼ道などは危険を感じました', '駐車場の事前予約があるのを知らなくて2日前にぎりぎり予約がとれた'],
+    '40代': ['電車の本数が少ないこと', 'ホタルイカ漁の見学が深夜開始ですが、富山駅からの送迎バスがあると嬉しい。有料でも構いません', 'ホテル内でも海鮮丼やラーメン、氷見うどんが食べれると良い'],
+    '50代': ['朝日町の四重奏を満足に見れないうえに駐車場1500円を事前に支払っている。来年も来てもらいたい気があるならば、来年度の駐車券半額補助券くらい発行してもいいのでは', '雨晴海岸は駐車場が満車で残念でした', '南砺エリア良いんですが車がないと移動が不便。都会から遊びにくる人にはハードル高いと思う'],
+    '60代': ['観光スポットを回る公共交通や周遊バスがなく、不便', '路線バスの乗り換えや時刻表が見にくかった', '城端線の本数が少ない'],
+    '70代以上': ['交通の連絡などが合わず、待ち時間が1時間もあったりして不便だった。もう少し、スムーズに動けると良かった', '食事もお土産も値上げされていて、少しにしました', '駅近くのホテル提携パーキング少しまよいました']
+  }
+};
+
+function buildRow(label, n, themes, quotes, accentColor) {
+  const max = Math.max(...themes.map(t => t[2]));
+  const themesHtml = themes.slice(0, 5).map(([name, cnt, pct]) => `
+    <li>
+      <span class="theme-name">${name}</span>
+      <span class="theme-bar"><span class="theme-bar-fill" style="width:${(pct/max*100).toFixed(0)}%; background:${accentColor};"></span></span>
+      <span class="theme-count">${cnt}件 / ${pct}%</span>
+    </li>
+  `).join('');
+  const quotesHtml = quotes.slice(0, 3).map(q => `<li>${q}</li>`).join('');
+
+  return `
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">${label}</div>
+        <div class="age-row-n">n = ${n}</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:${Math.min(100, n/550*100).toFixed(0)}%; background:${accentColor};"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">${themesHtml}</ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:${accentColor};">
+          <div class="quotes-title" style="color:${accentColor};">声の抜粋</div>
+          <ul>${quotesHtml}</ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+const ageOrder = ['20代', '30代', '40代', '50代', '60代', '70代以上'];
+/* 年代ごとのアクセント色：青緑〜濃青のグラデーション */
+const ageColors = [colors.tealSoft, colors.teal, colors.tealDeep, colors.primarySoft, colors.primary, colors.primaryDeep];
+
+let ageSightHtml = '', ageFoodHtml = '', ageTroubleHtml = '';
+ageOrder.forEach((age, i) => {
+  ageSightHtml += buildRow(age, ageData.sight[age].n, ageData.sight[age].themes, ageQuotes.sight[age], ageColors[i]);
+  ageFoodHtml += buildRow(age, ageData.food[age].n, ageData.food[age].themes, ageQuotes.food[age], ageColors[i]);
+  ageTroubleHtml += buildRow(age, ageData.trouble[age].n, ageData.trouble[age].themes, ageQuotes.trouble[age], ageColors[i]);
+});
+document.getElementById('age-sight-rows').innerHTML = ageSightHtml;
+document.getElementById('age-food-rows').innerHTML = ageFoodHtml;
+document.getElementById('age-trouble-rows').innerHTML = ageTroubleHtml;
+
+/* =========================================================
+   同行者 × テーマ
+   ========================================================= */
+const compData = {
+  sight: {
+    '夫婦': {n: 722, themes: [['チューリップフェア・砺波', 67, 9.3], ['雨晴海岸', 53, 7.3], ['雪の大谷・立山黒部', 51, 7.1], ['春の四重奏・あさひ舟川', 46, 6.4], ['立山連峰の眺望', 39, 5.4]]},
+    'ひとり': {n: 246, themes: [['春の四重奏・あさひ舟川', 20, 8.1], ['桜・花見', 16, 6.5], ['雨晴海岸', 16, 6.5], ['立山連峰の眺望', 14, 5.7], ['ガラス美術館', 9, 3.7]]},
+    '大人の家族': {n: 231, themes: [['春の四重奏・あさひ舟川', 24, 10.4], ['チューリップフェア・砺波', 21, 9.1], ['立山連峰の眺望', 15, 6.5], ['ホタルイカ関連体験', 13, 5.6], ['桜・花見', 12, 5.2]]},
+    '友人・知人': {n: 166, themes: [['チューリップフェア・砺波', 14, 8.4], ['春の四重奏・あさひ舟川', 12, 7.2], ['雨晴海岸', 11, 6.6], ['立山連峰の眺望', 10, 6.0], ['温泉', 7, 4.2]]},
+    '子連れ(未就学児)': {n: 72, themes: [['チューリップフェア・砺波', 9, 12.5], ['春の四重奏・あさひ舟川', 6, 8.3], ['魚津水族館', 3, 4.2], ['雪の大谷・立山黒部', 3, 4.2], ['黒部峡谷・宇奈月', 3, 4.2]]},
+    '子連れ(小〜高生)': {n: 70, themes: [['温泉', 8, 11.4], ['ホタルイカ関連体験', 6, 8.6], ['立山連峰の眺望', 6, 8.6], ['海王丸パーク', 3, 4.3], ['黒部峡谷・宇奈月', 3, 4.3]]},
+    'カップル': {n: 65, themes: [['立山連峰の眺望', 4, 6.2], ['春の四重奏・あさひ舟川', 4, 6.2], ['雪の大谷・立山黒部', 4, 6.2], ['雨晴海岸', 3, 4.6], ['海王丸パーク', 3, 4.6]]}
+  },
+  food: {
+    '夫婦': {n: 722, themes: [['寿司・刺身', 161, 22.3], ['ホタルイカ', 147, 20.4], ['白えび', 95, 13.2], ['ブリ・寒ブリ', 19, 2.6], ['ます寿司', 15, 2.1]]},
+    'ひとり': {n: 246, themes: [['ホタルイカ', 41, 16.7], ['寿司・刺身', 40, 16.3], ['白えび', 21, 8.5], ['ブリ・寒ブリ', 8, 3.3], ['バイ貝・海産物', 6, 2.4]]},
+    '大人の家族': {n: 231, themes: [['寿司・刺身', 59, 25.5], ['ホタルイカ', 41, 17.7], ['白えび', 21, 9.1], ['ブリ・寒ブリ', 6, 2.6], ['スイーツ・パン', 5, 2.2]]},
+    '友人・知人': {n: 166, themes: [['ホタルイカ', 42, 25.3], ['寿司・刺身', 31, 18.7], ['白えび', 17, 10.2], ['ブリ・寒ブリ', 6, 3.6], ['スイーツ・パン', 4, 2.4]]},
+    '子連れ(未就学児)': {n: 72, themes: [['寿司・刺身', 12, 16.7], ['ホタルイカ', 11, 15.3], ['白えび', 4, 5.6], ['富山ブラック・ラーメン', 4, 5.6], ['ブリ・寒ブリ', 3, 4.2]]},
+    '子連れ(小〜高生)': {n: 70, themes: [['寿司・刺身', 19, 27.1], ['ホタルイカ', 14, 20.0], ['白えび', 3, 4.3], ['ます寿司', 2, 2.9], ['ブリ・寒ブリ', 2, 2.9]]},
+    'カップル': {n: 65, themes: [['寿司・刺身', 7, 10.8], ['ホタルイカ', 3, 4.6], ['白えび', 3, 4.6], ['昆布関連', 3, 4.6], ['ベニズワイ・カニ', 2, 3.1]]}
+  },
+  trouble: {
+    '夫婦': {n: 722, themes: [['公共交通の本数・接続', 42, 5.8], ['駐車場', 29, 4.0], ['飲食店の確保・予約', 20, 2.8], ['マイカー以外での移動困難', 17, 2.4], ['宿泊施設', 17, 2.4]]},
+    'ひとり': {n: 246, themes: [['公共交通の本数・接続', 21, 8.5], ['マイカー以外での移動困難', 11, 4.5], ['飲食店の確保・予約', 7, 2.8], ['駐車場', 6, 2.4], ['気候・服装', 5, 2.0]]},
+    '大人の家族': {n: 231, themes: [['駐車場', 13, 5.6], ['公共交通の本数・接続', 10, 4.3], ['飲食店の確保・予約', 8, 3.5], ['気候・服装', 6, 2.6], ['混雑・渋滞', 5, 2.2]]},
+    '友人・知人': {n: 166, themes: [['公共交通の本数・接続', 8, 4.8], ['マイカー以外での移動困難', 7, 4.2], ['飲食店の確保・予約', 6, 3.6], ['宿泊施設', 6, 3.6], ['駐車場', 6, 3.6]]},
+    '子連れ(未就学児)': {n: 72, themes: [['駐車場', 3, 4.2], ['飲食店の確保・予約', 3, 4.2], ['気候・服装', 2, 2.8], ['観光案内・情報不足', 2, 2.8], ['公共交通の本数・接続', 2, 2.8]]},
+    '子連れ(小〜高生)': {n: 70, themes: [['公共交通の本数・接続', 5, 7.1], ['マイカー以外での移動困難', 5, 7.1], ['観光案内・情報不足', 2, 2.9], ['駐車場', 2, 2.9], ['トイレ・休憩施設', 2, 2.9]]},
+    'カップル': {n: 65, themes: [['駐車場', 3, 4.6], ['公共交通の本数・接続', 3, 4.6], ['飲食店の確保・予約', 3, 4.6], ['気候・服装', 1, 1.5], ['新幹線・空港アクセス', 1, 1.5]]}
+  }
+};
+
+const compQuotes = {
+  sight: {
+    '夫婦': ['雨晴海岸からの立山連峰が、めちゃくちゃ綺麗に見えた事。4回目の訪問で、やっと見れました', 'ホタルイカミュージアムで発光ショーを見れたのは感激でした', '砺波チューリップフェア。5年ほど続けて来ているが、毎年アップグレードしている'],
+    'ひとり': ['ずっと行きたいと思っていた能作の工場見学と製作体験', '春の四重奏、桜は散っていましたがとても素敵な場所です', '曇っていたので立山連峰が見れないと思っていたけどしっかり見れた事'],
+    '大人の家族': ['キレイな立山を見ながら、富山湾で釣りが出来ました。釣れませんでしたが', 'ヒスイ海岸での海の波の音がカタカタと石の音がしてとても新鮮だった', '庄川かわべりの桜と砺波のチューリップ。ドライブ中も道すがらで花が楽しめる'],
+    '友人・知人': ['立山連峰を見られたこと。何度見ても、毎回感動し、幸せを感じます', '砺波のバルーン、四重奏、入善フラワーロード、魚津埋没林博物館', 'チューリップフェアと春の四重奏のセットがたまらない'],
+    '子連れ(未就学児)': ['中央植物園の室内の展示。実や花を分かりやすく展示してくれており、子どもも大変楽しそうに色々と見ていた', '魚津水族館とその手前での桜。ほたるいかの観光漁船', '春の四重奏、満開の桜にチューリップ。この景色を作ってくださった方に感謝です'],
+    '子連れ(小〜高生)': ['天気が良かったので、トロッコがとても楽しかった。水がとてもきれいで新緑の緑も映えて良かった', '魚津水族館は小さい子供も楽しめ、大人も楽しめてすごく楽しかった', '温泉でゆっくりできた'],
+    'カップル': ['雪の大谷、立山黒部アルペンルートの絶景', '雨晴海岸からの立山連峰', '海王丸パークでの夕暮れ']
+  },
+  food: {
+    '夫婦': ['ホタルイカの大きさと美味しさに驚き、感動しました', '寿司屋で食べた、ホタルイカのしゃぶしゃぶ、天ぷら', '白エビの唐揚げ。いろんなところで食べましたが、味が違っても全て美味しかった'],
+    'ひとり': ['ホタルイカと白えび。富山ならではの旬の味', 'すし玉でのお寿司', '富山ブラックラーメン、独特の濃さがクセになる'],
+    '大人の家族': ['お昼のお寿司！新鮮で美味しいお寿司がリーズナブルにいただくことができました', 'ますの寿司、富山ならではのおいしさ', 'ホタルイカの沖漬けと釜揚げ'],
+    '友人・知人': ['旬のホタルイカをいろんな調理方法でいただくことができたこと', 'お寿司も地物のお魚、氷見イワシやボタンエビ、白エビ、ブリなど', '砺波の川なべの塩天丼。友達から教えてもらい行ってみると、すごく美味しくて幸せでした'],
+    '子連れ(未就学児)': ['ますのすし。特に源の特選ますの寿司は、脂乗りが良くてとてもおいしかった', 'ブラックラーメン。私がというより息子が美味しいと喜んで食べていたのをみて幸せな気持ちになった', '宿泊施設で寿司たくさん食べました美味しかったです'],
+    '子連れ(小〜高生)': ['すし玉のお寿司、子どもも大満足', 'ホタルイカと白えびの天ぷら、家族みんなで', '富山ブラックラーメン'],
+    'カップル': ['白えびの天ぷら、ホタルイカの刺身', '寿司屋での海鮮三昧', '昆布締めの刺身']
+  },
+  trouble: {
+    '夫婦': ['雨晴海岸は駐車場が満車で残念でした', '城端線の本数が少ない', 'ホタルイカが楽しめるお店などの紹介があれば嬉しい'],
+    'ひとり': ['観光地の名称を知らないから検索できない。このアンケートのようにテキスト一覧にしてくれたら、検索できるのに', '五箇山の道の駅など英語等外国人向けの案内が少なかった。和式トイレが多かった', 'スタジアムのアクセスが悪いのでバスのダイヤを逐一確認せざるを得ない'],
+    '大人の家族': ['昨年、土曜日に行ってどの施設も駐車場がいっぱいで大変だったので、今年は平日に行きましたが、やはり駐車場に余裕がなく', '路線バスの乗り換えや時刻表が見にくかった', '飲食店の予約がとれない、特に夜'],
+    '友人・知人': ['南砺エリア良いんですが車がないと移動が不便。都会から遊びにくる人にはハードル高いと思う', '観光地を回る公共交通や周遊バスがない', '宿泊施設の予約が取りにくい'],
+    '子連れ(未就学児)': ['子連れのため授乳場所の確認に時間を要した', '天気が良くなかった。子供と楽しめる施設があまりない', 'かんすい公園の駐車場がいっぱいで止められなかった'],
+    '子連れ(小〜高生)': ['観光地ごとの距離が遠く、レンタカーが必須なこと', '電車の本数が少なく、子連れには厳しい', 'トイレが古い'],
+    'カップル': ['駐車場が分かりにくい', '電車の本数が少ない', '夜の飲食店が早く閉まる']
+  }
+};
+
+const compOrder = ['夫婦', 'ひとり', '大人の家族', '友人・知人', '子連れ(未就学児)', '子連れ(小〜高生)', 'カップル'];
+const compColors = [colors.primaryDeep, colors.primary, colors.primarySoft, colors.tealDeep, colors.teal, colors.tealSoft, colors.gold];
+
+let compSightHtml = '', compFoodHtml = '', compTroubleHtml = '';
+compOrder.forEach((comp, i) => {
+  compSightHtml += buildRow(comp, compData.sight[comp].n, compData.sight[comp].themes, compQuotes.sight[comp], compColors[i]);
+  compFoodHtml += buildRow(comp, compData.food[comp].n, compData.food[comp].themes, compQuotes.food[comp], compColors[i]);
+  compTroubleHtml += buildRow(comp, compData.trouble[comp].n, compData.trouble[comp].themes, compQuotes.trouble[comp], compColors[i]);
+});
+document.getElementById('comp-sight-rows').innerHTML = compSightHtml;
+document.getElementById('comp-food-rows').innerHTML = compFoodHtml;
+document.getElementById('comp-trouble-rows').innerHTML = compTroubleHtml;
+
+</script>
+
+</body>
+</html>
